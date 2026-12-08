@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "so101-dex1"
+version = "0.1.0"
+description = "Real-time teleoperation: SO101 leader arm driving an SO101 follower arm (5 arm joints) + Unitree Dex1-1 gripper."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dex1-rs485[espprog] @ git+https://github.com/masayuki-kobayashi-aicle/dex1-console.git",
+]
+authors = [{ name = "Masayuki Kobayashi" }]
+keywords = ["so101", "lerobot", "unitree", "dex1-1", "teleop", "robotics"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: System :: Hardware"]
+
+[project.optional-dependencies]
+teleop = ["lerobot"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+so101-dex1 = "so101_dex1.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
