@@ -17,27 +17,27 @@ _lang = "en"
 CATALOG: dict[str, tuple[str, str]] = {
     "uncalibrated": (
         "the hand reads {q:.3f} rad, outside the expected range; calibrate it first",
-        "ハンドの位置が {q:.3f} rad で、想定の範囲の外。先に校正してください",
+        "ハンドの位置が {q:.3f} rad で、想定の範囲外です。先に校正してください",
     ),
     "misses": (
         "{n} missed replies in a row",
-        "返信が {n} 回続けて来なかった",
+        "返信が {n} 回続けてありませんでした",
     ),
     "input_closed": (
         "\ninput closed during the preflight; nothing was moved",
-        "\nプリフライト中に入力が閉じた。ハンドは動かしていない",
+        "\nプリフライト中に入力が閉じました。ハンドは動かしていません",
     ),
     "zero_done": (
         "auto zero done: the closed stop is now 0 rad (it was {zero:.3f} rad in the hand's own angle; travelled {travel:.3f} rad). Kept until you disconnect",
-        "自動ゼロ完了: 閉じ側の止まった位置を 0 rad にした（ハンド自身の角度では {zero:.3f} rad、移動量 {travel:.3f} rad）。切断するまで有効",
+        "自動ゼロが完了しました: 閉じ側の停止位置を 0 rad に設定しました（ハンド自身の角度は {zero:.3f} rad、移動量は {travel:.3f} rad）。切断するまで有効です",
     ),
     "zero_failed": (
         "auto zero stopped: {reason}",
-        "自動ゼロを中止: {reason}",
+        "自動ゼロを中止しました: {reason}",
     ),
     "refused": (
         "refused: {e}",
-        "実行しない: {e}",
+        "実行を中止しました: {e}",
     ),
     "error": (
         "error: {e}",
@@ -46,8 +46,8 @@ CATALOG: dict[str, tuple[str, str]] = {
     "teleop_need_terminal": (
         "teleop runs the preflight first, which asks a person to look at the hand, so it needs an interactive "
         "terminal (stdin is not a terminal). Nothing was sent.",
-        "teleop は先にプリフライトを行い、人がハンドを見て答える必要があるため、対話端末が要る（stdin が端末ではない）。"
-        "何も送っていない。",
+        "teleop は先にプリフライトを行い、人がハンドを目視確認して応答する必要があるため、対話端末が必要です（stdin が端末ではありません）。"
+        "何も送信していません。",
     ),
     "teleop_start": (
         "teleop running ({rate:g} Hz, strength {strength:g}%, arm={arm}; Ctrl-C to stop)",

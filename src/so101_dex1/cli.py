@@ -150,8 +150,8 @@ def add_common(p: argparse.ArgumentParser, hidden: bool) -> None:
     p.add_argument("--config", type=Path, help="TOML settings for dex1-rs485", **d)
     p.add_argument(
         "--transport",
-        choices=["espprog", "box", "mock"],
-        help="override [transport] kind: espprog = ESP-Prog + MAX3485, box = Unitree expansion box, mock = no hardware",
+        choices=["espprog", "mock"],
+        help="override [transport] kind: espprog = ESP-Prog + MAX3485, mock = no hardware",
         **d,
     )
     p.add_argument(
@@ -163,7 +163,6 @@ def add_common(p: argparse.ArgumentParser, hidden: bool) -> None:
         **d,
     )
     p.add_argument("--port-b", help="ESP-Prog channel B device, e.g. /dev/ttyUSB1 (default: find it)", **d)
-    p.add_argument("--box-port", help="box: serial port of the channel (when supported by dex1-rs485)", **d)
     p.add_argument("--log-dir", help="where JSONL logs go", **d)
     p.add_argument(
         "--lang",
@@ -264,11 +263,6 @@ def main(argv: list[str] | None = None) -> None:
             cfg = replace(cfg, hand=replace(cfg.hand, motor_id=args.id))
         if args.port_b:
             cfg = replace(cfg, transport=replace(cfg.transport, port_b=args.port_b))
-        if args.box_port:
-            if hasattr(cfg.transport, "port"):
-                cfg = replace(cfg, transport=replace(cfg.transport, port=args.box_port))
-            else:
-                raise ValueError("--box-port requires a version of dex1-rs485 with box transport support")
         if args.log_dir:
             cfg = replace(cfg, log_dir=args.log_dir)
         sys.exit(args.fn(cfg, args))

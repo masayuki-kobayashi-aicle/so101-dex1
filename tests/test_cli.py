@@ -277,6 +277,19 @@ def test_parser_supports_all_expected_teleop_flags():
     assert args.log_dir == "/tmp/logs"
 
 
+def test_parser_rejects_unsupported_box_transport_and_box_port():
+    parser = build_parser()
+    help_text = parser.format_help()
+    assert "{espprog,mock}" in help_text
+    assert "--box-port" not in help_text
+    with pytest.raises(SystemExit) as exc_box:
+        parser.parse_args(["--transport", "box", "probe"])
+    assert exc_box.value.code == 2
+    with pytest.raises(SystemExit) as exc_port:
+        parser.parse_args(["--box-port", "/dev/ttyUSB0", "probe"])
+    assert exc_port.value.code == 2
+
+
 def test_i18n_rejects_unknown_language():
     with pytest.raises(ValueError, match="unknown language"):
         set_language("fr")

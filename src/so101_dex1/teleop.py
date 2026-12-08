@@ -33,7 +33,6 @@ ALL_LEADER_JOINTS: tuple[str, ...] = (*ARM_JOINTS, "gripper")
 GRIPPER_KEY = "gripper.pos"
 
 CH340_VID, CH340_PIDS = 0x1A86, (0x7523, 0x55D3)
-BOX_VID, BOX_PID = 0x1A86, 0x55EC
 DEFAULT_INTER_WRITE_SLEEP_S = 0.002
 DEFAULT_LEADER_READ_ATTEMPTS = 3
 DEFAULT_LEADER_RETRY_SLEEP_S = 0.002
@@ -493,8 +492,6 @@ class SO101FollowerArm:
 def _port_tag(vid: int | None, pid: int | None) -> str:
     if (vid, pid) == (ESP_PROG_VID, ESP_PROG_PID):
         return " [ESP-Prog FT2232H]"
-    if (vid, pid) == (BOX_VID, BOX_PID):
-        return " [Unitree Box CH343]"
     if vid == CH340_VID and pid in CH340_PIDS:
         return " [SO101 / CH340/CH343 USB-Serial]"
     return ""

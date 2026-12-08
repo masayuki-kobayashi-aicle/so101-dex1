@@ -11,12 +11,18 @@ requires-python = ">=3.11"
 dependencies = [
     "dex1-rs485[espprog] @ git+https://github.com/masayuki-kobayashi-aicle/dex1-console.git",
 ]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [{ name = "Masayuki Kobayashi" }]
 keywords = ["so101", "lerobot", "unitree", "dex1-1", "teleop", "robotics"]
 classifiers = ["Programming Language :: Python :: 3", "Topic :: System :: Hardware"]
 
+[project.urls]
+Homepage = "https://github.com/masayuki-kobayashi-aicle/so101-dex1"
+Issues = "https://github.com/masayuki-kobayashi-aicle/so101-dex1/issues"
+
 [project.optional-dependencies]
-teleop = ["lerobot"]
+teleop = ["lerobot[feetech]"]
 dev = ["pytest>=8"]
 
 [project.scripts]
